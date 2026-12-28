@@ -31,5 +31,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install backend dependencies
+        run: npm ci --prefix servidor
+      - name: Run backend smoke tests
+        run: npm test --prefix servidor
       - name: Check Express source syntax
         run: find servidor -type f -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 node --check

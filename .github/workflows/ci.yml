@@ -1,0 +1,35 @@
+name: React and Express CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "ci/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: cliente/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci --prefix cliente
+      - name: Build frontend
+        run: npm run build --prefix cliente
+
+  backend-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Express source syntax
+        run: find servidor -type f -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 node --check

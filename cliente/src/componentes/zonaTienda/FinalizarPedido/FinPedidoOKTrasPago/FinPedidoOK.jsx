@@ -1,4 +1,4 @@
-import './FinPedidoOk.css'
+import './FinPedidoOK.css'
 import {  Link } from 'react-router-dom'
 import { useState, useEffect } from 'react';
 import useGlobalStore from '../../../../globalState/stateGlobal';
